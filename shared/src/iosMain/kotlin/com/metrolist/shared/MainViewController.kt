@@ -250,7 +250,7 @@ fun MetrolistIOSApp() {
     LifecycleResumeEffect(deviceConnectManager, presenter) {
         if (Settings.shared.deviceConnectEnabled) {
             if (!deviceConnectManager.state.value.enabled) {
-                deviceConnectManager.restoreIfEnabled(presenter)
+                scope.launch { deviceConnectManager.restoreIfEnabled(presenter) }
             } else if (deviceConnectManager.state.value.requiresPermission) {
                 deviceConnectManager.rescan()
             }

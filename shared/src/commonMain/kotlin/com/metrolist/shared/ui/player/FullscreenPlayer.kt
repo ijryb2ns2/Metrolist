@@ -292,6 +292,8 @@ fun FullscreenPlayerContent(
                         visible = controlsVisible,
                         onVisibilityChange = { controlsVisible = it },
                         viewModel = viewModel,
+                        displaySong = displaySong,
+                        transitionPositionMs = transitionPositionMs,
                     )
                 }
                 if (uiState.isSubtitleActive && !uiState.isLyricsVisible) {
@@ -398,6 +400,8 @@ private fun FullscreenControlsOverlay(
     visible: Boolean,
     onVisibilityChange: (Boolean) -> Unit,
     viewModel: PlayerViewModel,
+    displaySong: PlayerViewModel.SongUiModel? = currentSong,
+    transitionPositionMs: Long? = null,
 ) {
     val sleepTimerState by LocalPlayerSession.current?.sleepTimerState?.collectWhilePlayerActive()
         ?: remember { mutableStateOf(SleepTimerState()) }

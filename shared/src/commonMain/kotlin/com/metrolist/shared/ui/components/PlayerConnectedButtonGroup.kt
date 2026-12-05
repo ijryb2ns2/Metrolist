@@ -231,9 +231,9 @@ fun PlayerConnectedButtonGroup(
                             .height(touchTarget)
                             .then(
                                 if (action.text != null) {
-                                    Modifier.animateWidth(interactionSource, 12.dp).widthIn(min = buttonWidth)
+                                    Modifier.widthIn(min = buttonWidth)
                                 } else {
-                                    Modifier.animateWidth(interactionSource, 12.dp).width(buttonWidth)
+                                    Modifier.width(buttonWidth)
                                 },
                             ).navigationPopupSource()
                             .tvFocusHighlight(shapes.shape, bringIntoView = false),

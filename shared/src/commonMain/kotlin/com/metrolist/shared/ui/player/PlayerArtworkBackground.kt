@@ -1156,7 +1156,7 @@ private fun LandscapeFullscreenThumbnailBackground(
                         Modifier
                             .fillMaxSize()
                             .graphicsLayer {
-                                alpha = videoAlpha
+                                this.alpha = videoAlpha
                                 compositingStrategy = CompositingStrategy.Offscreen
                             }.drawWithContent {
                                 drawContent()
